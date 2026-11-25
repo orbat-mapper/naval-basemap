@@ -1,0 +1,555 @@
+{
+  "version": 8,
+  "name": "Naval",
+  "metadata": {
+    "description": "Green phosphor vector display: black land and sea, glowing green coastlines, dashed borders and letter-spaced labels.",
+    "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap"
+  },
+  "center": [
+    -10.5,
+    64.0
+  ],
+  "zoom": 3.5,
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sprite": "https://orbat-mapper.github.io/naval-basemap/style/sprite/naval",
+  "font-faces": {
+    "Noto Sans Bold": [
+      {
+        "url": "https://orbat-mapper.github.io/naval-basemap/fonts/vt323/vt323-latin-ext-400-normal.woff2",
+        "unicode-range": [
+          "U+0100-02FF",
+          "U+1E00-1EFF",
+          "U+2C60-2C7F",
+          "U+A720-A7FF"
+        ]
+      },
+      {
+        "url": "https://orbat-mapper.github.io/naval-basemap/fonts/vt323/vt323-latin-400-normal.woff2",
+        "unicode-range": [
+          "U+0000-00FF",
+          "U+0131",
+          "U+0152-0153",
+          "U+02BB-02BC",
+          "U+02C6",
+          "U+02DA",
+          "U+02DC",
+          "U+2000-206F",
+          "U+20AC",
+          "U+2122",
+          "U+2191",
+          "U+2193",
+          "U+2212",
+          "U+2215",
+          "U+FEFF",
+          "U+FFFD"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "layers": [
+    {
+      "id": "naval-background",
+      "type": "background",
+      "paint": {
+        "background-color": "#000000"
+      }
+    },
+    {
+      "id": "naval-sea-dots",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "class"
+        ],
+        "river"
+      ],
+      "paint": {
+        "fill-pattern": "naval-dots",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "naval-scanlines",
+      "type": "background",
+      "paint": {
+        "background-pattern": "naval-scanlines",
+        "background-opacity": 0.08
+      }
+    },
+    {
+      "id": "naval-coastline-glow",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "class"
+        ],
+        "river"
+      ],
+      "paint": {
+        "line-color": "#3dff5a",
+        "line-opacity": 0.3,
+        "line-blur": 3,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          3,
+          8,
+          6,
+          14,
+          9
+        ]
+      }
+    },
+    {
+      "id": "naval-coastline",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "class"
+        ],
+        "river"
+      ],
+      "paint": {
+        "line-color": "#3dff5a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          0.8,
+          8,
+          1.4,
+          14,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "naval-rivers",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "waterway",
+      "minzoom": 6,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "river"
+      ],
+      "paint": {
+        "line-color": "#22b83c",
+        "line-opacity": 0.6,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.4,
+          12,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "naval-state-borders",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "minzoom": 5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "admin_level"
+          ],
+          4
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "maritime"
+          ],
+          1
+        ]
+      ],
+      "paint": {
+        "line-color": "#22b83c",
+        "line-opacity": 0.8,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.5,
+          10,
+          1
+        ],
+        "line-dasharray": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "naval-borders",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "boundary",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "admin_level"
+          ],
+          2
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "maritime"
+          ],
+          1
+        ]
+      ],
+      "paint": {
+        "line-color": "#3dff5a",
+        "line-opacity": 0.9,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          0.8,
+          10,
+          1.5
+        ],
+        "line-dasharray": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "naval-sea-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "water_name",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "class"
+        ],
+        "lake"
+      ],
+      "layout": {
+        "text-field": [
+          "upcase",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          19,
+          4,
+          25.5,
+          8,
+          35
+        ],
+        "text-letter-spacing": 0.25,
+        "text-max-width": 12
+      },
+      "paint": {
+        "text-color": "#3dff5a",
+        "text-halo-color": "#000000",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "naval-country-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "country"
+      ],
+      "layout": {
+        "text-field": [
+          "upcase",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          20,
+          4,
+          28,
+          6,
+          38
+        ],
+        "text-letter-spacing": 0.25,
+        "text-max-width": 12
+      },
+      "paint": {
+        "text-color": "#3dff5a",
+        "text-halo-color": "#000000",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "naval-state-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "state"
+      ],
+      "layout": {
+        "text-field": [
+          "upcase",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          16,
+          8,
+          23
+        ],
+        "text-letter-spacing": 0.2,
+        "text-max-width": 12
+      },
+      "paint": {
+        "text-color": "#22b83c",
+        "text-halo-color": "#000000",
+        "text-halo-width": 1.5
+      },
+      "minzoom": 4
+    },
+    {
+      "id": "naval-town-markers",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 4,
+      "filter": [
+        "in",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "literal",
+          [
+            "city",
+            "town"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": "■",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          9,
+          12,
+          13
+        ],
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      "paint": {
+        "text-color": "#3dff5a"
+      }
+    },
+    {
+      "id": "naval-town-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "filter": [
+        "in",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "literal",
+          [
+            "city",
+            "town"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "upcase",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          14,
+          12,
+          19.5
+        ],
+        "text-letter-spacing": 0.05,
+        "text-max-width": 12,
+        "text-anchor": "left",
+        "text-offset": [
+          0.8,
+          0
+        ]
+      },
+      "paint": {
+        "text-color": "#3dff5a",
+        "text-halo-color": "#000000",
+        "text-halo-width": 1.5
+      },
+      "minzoom": 4
+    }
+  ]
+}

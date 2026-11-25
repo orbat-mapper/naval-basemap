@@ -1,0 +1,81 @@
+{
+  "basemaps": [
+    {
+      "name": "tactrace-naval",
+      "title": "Naval",
+      "provider": "tactrace",
+      "category": "Dark",
+      "description": "Green phosphor vector display: black land and sea, glowing green coastlines, dashed borders and letter-spaced labels.",
+      "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap",
+      "tags": [
+        "naval",
+        "dark",
+        "vector",
+        "style"
+      ],
+      "sourceType": "style",
+      "styleUrl": "https://orbat-mapper.github.io/naval-basemap/style/naval.json"
+    },
+    {
+      "name": "openfreemap-positron",
+      "title": "Light",
+      "provider": "openfreemap",
+      "category": "Light",
+      "description": "Light, minimal OpenFreeMap vector style for data overlays.",
+      "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap",
+      "tags": [
+        "openfreemap",
+        "vector",
+        "style",
+        "positron",
+        "light"
+      ],
+      "sourceType": "style",
+      "styleUrl": "https://tiles.openfreemap.org/styles/positron"
+    },
+    {
+      "name": "openfreemap-liberty",
+      "title": "Streets",
+      "provider": "openfreemap",
+      "category": "Vector",
+      "description": "Open vector style loaded as a full MapLibre style.",
+      "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap",
+      "tags": [
+        "openfreemap",
+        "vector",
+        "style"
+      ],
+      "sourceType": "style",
+      "styleUrl": "https://tiles.openfreemap.org/styles/liberty"
+    },
+    {
+      "name": "openfreemap-dark",
+      "title": "Dark",
+      "provider": "openfreemap",
+      "category": "Dark",
+      "description": "Dark OpenFreeMap vector style.",
+      "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap",
+      "tags": [
+        "openfreemap",
+        "vector",
+        "style",
+        "dark"
+      ],
+      "sourceType": "style",
+      "styleUrl": "https://tiles.openfreemap.org/styles/dark"
+    }
+  ],
+  "providers": [
+    {
+      "id": "tactrace",
+      "name": "TacTrace",
+      "category": "Utility"
+    }
+  ],
+  "terrain": {
+    "url": "https://tiles.mapterhorn.com/tilejson.json",
+    "encoding": "terrarium",
+    "tileSize": 512,
+    "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>"
+  }
+}
