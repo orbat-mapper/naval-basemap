@@ -19,8 +19,9 @@ new maplibregl.Map({
 });
 ```
 
-TacTrace: **Load configuration…** with the configuration URL above. It offers Naval alongside
-OpenFreeMap's Positron, Liberty and Dark. Pair it with a Lat/Long Grid in green for a graticule.
+TacTrace offers Naval in its basemap picker, loaded from this site. The configuration URL above
+is for other TacTrace deployments: **Load configuration…** offers Naval alongside OpenFreeMap's
+Positron, Liberty and Dark. Pair it with a Lat/Long Grid in green for a graticule.
 
 ## Contents
 
@@ -30,7 +31,6 @@ style/sprite/naval*   two patterns: naval-dots (sea), naval-scanlines (whole map
 fonts/vt323/          VT323 woff2, Latin and Latin Extended
 tactrace-config.json  TacTrace map configuration
 index.html            preview
-scripts/sync.py       refreshes the files above from a TacTrace checkout
 ```
 
 The style draws its labels with MapLibre's `font-faces`, from the VT323 files, declared under
@@ -40,15 +40,9 @@ Labels show the English name where there is one, otherwise the local name.
 
 ## Update
 
-The style is maintained in TacTrace (`public/config/mapConfig.json`, entry `tactrace-naval`).
-To publish a change:
-
-```sh
-python3 scripts/sync.py path/to/tactrace
-git commit -am "Sync Naval from TacTrace" && git push
-```
-
-GitHub Pages serves `main` as is; there is no build step.
+This repo is the style's home: edit `style/naval.json` here, commit and push. GitHub Pages serves
+`main` as is, with no build step, so a push is live in TacTrace within a few minutes. Sprite and
+font URLs in the style are absolute, since MapLibre doesn't resolve relative ones.
 
 ## Credits
 
