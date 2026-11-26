@@ -6,34 +6,65 @@
 <title>Naval basemap</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css">
 <style>
+  :root { --bright: #3dff5a; --dim: #22b83c; }
+  :root[data-variant="amber"] { --bright: #ffb000; --dim: #b87e00; }
   html, body, #map { margin: 0; height: 100%; background: #000; }
   .panel {
     position: absolute; top: 12px; left: 12px; z-index: 1; max-width: 340px;
-    padding: 10px 12px; background: #000; color: #3dff5a; border: 1px solid #3dff5a;
+    padding: 10px 12px; background: #000; color: var(--bright); border: 1px solid var(--bright);
     font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
   }
   .panel h1 { margin: 0 0 4px; font-size: 15px; letter-spacing: .12em; }
-  .panel p { margin: 0 0 6px; color: #22b83c; }
-  .panel a { color: #3dff5a; }
+  .panel p { margin: 0 0 6px; color: var(--dim); }
+  .panel a { color: var(--bright); }
   .panel code { word-break: break-all; }
+  .panel button {
+    font: inherit; color: var(--dim); background: #000; border: 1px solid var(--dim);
+    padding: 1px 8px; cursor: pointer; letter-spacing: .08em;
+  }
+  .panel button[aria-pressed="true"] { color: #000; background: var(--bright); border-color: var(--bright); }
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div class="panel">
   <h1>NAVAL BASEMAP</h1>
-  <p>Green phosphor vector display for MapLibre GL JS 6.19+.</p>
-  <p>Style: <a href="style/naval.json"><code>style/naval.json</code></a><br>
+  <p>Phosphor vector display for MapLibre GL JS 6.19+.</p>
+  <p><button type="button" data-variant="green">GREEN</button>
+     <button type="button" data-variant="amber">AMBER</button></p>
+  <p>Style: <a id="style-link" href="style/naval.json"><code id="style-path">style/naval.json</code></a><br>
      TacTrace: <a href="tactrace-config.json"><code>tactrace-config.json</code></a></p>
 </div>
 <script type="module">
 import * as maplibregl from "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
-const map = new maplibregl.Map({
-  container: "map",
-  style: new URL("style/naval.json", location.href).href,
-  hash: true,
-});
+const files = { green: "style/naval.json", amber: "style/naval-amber.json" };
+const styleUrl = (v) => new URL(files[v], location.href).href;
+let variant = new URLSearchParams(location.search).get("variant") === "amber" ? "amber" : "green";
+
+const map = new maplibregl.Map({ container: "map", style: styleUrl(variant), hash: true });
 map.addControl(new maplibregl.NavigationControl());
+
+function show(v) {
+  variant = v;
+  document.documentElement.dataset.variant = v;
+  document.getElementById("style-link").href = files[v];
+  document.getElementById("style-path").textContent = files[v];
+  for (const b of document.querySelectorAll("button[data-variant]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.variant === v));
+  }
+  const url = new URL(location.href);
+  if (v === "amber") url.searchParams.set("variant", "amber");
+  else url.searchParams.delete("variant");
+  history.replaceState(null, "", url);
+}
+show(variant);
+for (const b of document.querySelectorAll("button[data-variant]")) {
+  b.addEventListener("click", () => {
+    if (b.dataset.variant === variant) return;
+    show(b.dataset.variant);
+    map.setStyle(styleUrl(variant));
+  });
+}
 </script>
 </body>
 </html>

@@ -17,6 +17,23 @@
       "styleUrl": "https://orbat-mapper.github.io/naval-basemap/style/naval.json"
     },
     {
+      "name": "tactrace-naval-amber",
+      "title": "Naval Amber",
+      "provider": "tactrace",
+      "category": "Dark",
+      "description": "Amber phosphor vector display: black land and sea, glowing amber coastlines, dashed borders and letter-spaced labels.",
+      "attribution": "OpenFreeMap &copy; OpenMapTiles Data from OpenStreetMap",
+      "tags": [
+        "naval",
+        "amber",
+        "dark",
+        "vector",
+        "style"
+      ],
+      "sourceType": "style",
+      "styleUrl": "https://orbat-mapper.github.io/naval-basemap/style/naval-amber.json"
+    },
+    {
       "name": "openfreemap-positron",
       "title": "Light",
       "provider": "openfreemap",

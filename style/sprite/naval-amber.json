@@ -1,0 +1,16 @@
+{
+  "naval-dots": {
+    "x": 0,
+    "y": 0,
+    "width": 6,
+    "height": 6,
+    "pixelRatio": 1
+  },
+  "naval-scanlines": {
+    "x": 6,
+    "y": 0,
+    "width": 3,
+    "height": 3,
+    "pixelRatio": 1
+  }
+}
