@@ -55,9 +55,11 @@ python3 scripts/make-variants.py
 
 The script (standard library only) writes `style/naval-amber.json` and the amber sprite from the
 green originals, swapping the two phosphor colours, name, description and sprite URL. Don't edit
-the generated files by hand. To add another colour, add an entry to `VARIANTS` in the script. GitHub Pages serves
-`main` as is, with no build step, so a push is live in TacTrace within a few minutes. Sprite and
-font URLs in the style are absolute, since MapLibre doesn't resolve relative ones.
+the generated files by hand. The black `naval-water` fill looks like nothing, but TacTrace draws
+layers clipped to the land beneath it. To add another colour, add an entry to `VARIANTS` in the
+script. GitHub Pages serves `main` as is, with no build step, so a push is live in TacTrace within a
+few minutes. Sprite and font URLs in the style are absolute, since MapLibre doesn't resolve relative
+ones.
 
 ## Credits
 

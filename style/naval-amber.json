@@ -61,6 +61,23 @@
       }
     },
     {
+      "id": "naval-water",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "brunnel"
+        ],
+        "tunnel"
+      ],
+      "paint": {
+        "fill-color": "#000000"
+      }
+    },
+    {
       "id": "naval-sea-dots",
       "type": "fill",
       "source": "openmaptiles",
